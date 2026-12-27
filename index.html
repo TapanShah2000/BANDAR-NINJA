@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b14" />
+    <title>BANDAR-NINJA — Shadow Oath</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="game-shell">
+      <canvas id="game" width="1280" height="720" aria-label="Bandar Ninja fighting game"></canvas>
+
+      <div id="hud" class="hidden" aria-live="polite">
+        <div class="hud-side">
+          <div class="hud-name"><span>KAGE</span><span id="player-wins">0</span></div>
+          <div class="health-track"><div id="player-health" class="health-fill player-health"></div></div>
+          <div id="player-focus" class="focus-label">FOCUS 0</div>
+        </div>
+        <div class="hud-center">
+          <div id="timer">99</div>
+          <div id="round-label">ROUND 1</div>
+        </div>
+        <div class="hud-side enemy-hud">
+          <div class="hud-name"><span id="enemy-wins">0</span><span>RAIJIN</span></div>
+          <div class="health-track"><div id="enemy-health" class="health-fill enemy-health"></div></div>
+          <div id="enemy-focus" class="focus-label">FOCUS 0</div>
+        </div>
+      </div>
+
+      <section id="start-screen" class="screen">
+        <div class="panel start-panel">
+          <p class="eyebrow">ORIGINAL CANVAS FIGHTER</p>
+          <h1>BANDAR<span>NINJA</span></h1>
+          <p class="tagline">Shadow oath. Broken horizons.</p>
+          <button id="start-button" class="primary">ENTER THE FIGHT</button>
+          <div class="controls-grid">
+            <div><strong>Move</strong><span>A / D or ← / →</span></div>
+            <div><strong>Jump</strong><span>W / ↑ / Space</span></div>
+            <div><strong>Block</strong><span>S / ↓</span></div>
+            <div><strong>Light</strong><span>J</span></div>
+            <div><strong>Heavy</strong><span>K</span></div>
+            <div><strong>Special</strong><span>L · 50 focus</span></div>
+            <div><strong>Dodge</strong><span>Shift · 15 focus</span></div>
+            <div><strong>Pause</strong><span>Esc</span></div>
+          </div>
+          <p class="hint">Best of three rounds. Build focus by landing hits.</p>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="screen hidden">
+        <div class="panel compact-panel">
+          <p class="eyebrow">SHADOW PAUSED</p>
+          <h2>TAKE A BREATH</h2>
+          <button id="resume-button" class="primary">RESUME</button>
+          <button id="pause-restart-button" class="secondary">RESTART GAME</button>
+        </div>
+      </section>
+
+      <section id="result-screen" class="screen hidden">
+        <div class="panel compact-panel">
+          <p class="eyebrow">ROUND COMPLETE</p>
+          <h2 id="result-title">VICTORY</h2>
+          <p id="result-text" class="tagline">KAGE 2 — 0 RAIJIN</p>
+          <button id="restart-button" class="primary">FIGHT AGAIN</button>
+        </div>
+      </section>
+
+      <div id="touch-controls" aria-label="Touch controls">
+        <div class="touch-move">
+          <button data-code="ArrowLeft" aria-label="Move left">◀</button>
+          <button data-code="ArrowRight" aria-label="Move right">▶</button>
+        </div>
+        <div class="touch-actions">
+          <button data-code="KeyJ" aria-label="Light attack">LIGHT</button>
+          <button data-code="KeyK" aria-label="Heavy attack">HEAVY</button>
+          <button data-code="KeyL" aria-label="Special attack">SPECIAL</button>
+          <button data-code="ShiftLeft" aria-label="Dodge">DODGE</button>
+          <button data-code="KeyW" aria-label="Jump">JUMP</button>
+          <button data-code="KeyS" aria-label="Block">BLOCK</button>
+        </div>
+      </div>
+    </main>
+    <script src="game.js" defer></script>
+  </body>
+</html>
